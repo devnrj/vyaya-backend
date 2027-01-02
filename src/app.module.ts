@@ -8,7 +8,7 @@ import { AppController } from './app.controller.js';
 import { AppService } from './app.service.js';
 import { AuthModule } from './auth/auth.module.js';
 import { PrismaModule } from './prisma/prisma.module.js';
-import { PrismaExceptionFilter } from './prisma/prisma-exception.filter.js';
+import { HttpExceptionFilter } from './http-exception.filter.js';
 import { GroupsModule } from './groups/groups.module.js';
 import { UsersModule } from './users/users.module.js';
 import { BalancesModule } from './balances/balances.module.js';
@@ -39,7 +39,7 @@ import { BalancesModule } from './balances/balances.module.js';
     AppService,
     { provide: APP_PIPE, useClass: StandardSchemaValidationPipe },
     { provide: APP_GUARD, useClass: ThrottlerGuard },
-    { provide: APP_FILTER, useClass: PrismaExceptionFilter },
+    { provide: APP_FILTER, useClass: HttpExceptionFilter },
   ],
 })
 export class AppModule {}

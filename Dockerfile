@@ -13,8 +13,6 @@ COPY package.json pnpm-lock.yaml ./
 RUN pnpm install --frozen-lockfile
 
 COPY . .
-
-# prebuild generates Prisma Client before NestJS compilation
 RUN pnpm run build
 
 
@@ -31,6 +29,9 @@ WORKDIR /app
 
 COPY package.json pnpm-lock.yaml ./
 RUN pnpm install --prod --frozen-lockfile
+
+# Restore the original package manifest after installation
+COPY --from=builder /app/package.json ./package.json
 
 COPY --from=builder /app/dist ./dist
 COPY --from=builder /app/prisma ./prisma
